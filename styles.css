@@ -1,0 +1,113 @@
+:root {
+  --bordo: #752a37;
+  --papel: #f0ded9;
+  --creme: #f6f0e7;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  box-sizing: border-box;
+  background: var(--bordo);
+  color: var(--creme);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+*, *::before, *::after { box-sizing: inherit }
+body {
+  margin: 0;
+  padding: var(--safe-t) env(safe-area-inset-right, 0px) var(--safe-b) env(safe-area-inset-left, 0px);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  background-color: var(--bordo);
+}
+.card {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: min(100%, 460px);
+  width: min(100%, clamp(420px, calc(100dvh * .55958), 600px));
+  min-height: calc(100vh - var(--safe-t) - var(--safe-b));
+  min-height: calc(100svh - var(--safe-t) - var(--safe-b));
+  margin-inline: auto;
+  overflow: hidden;
+}
+.wm {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url(assets/fundo.webp) center center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(#000 80%, transparent);
+  mask-image: linear-gradient(#000 80%, transparent);
+}
+.in {
+  position: relative;
+  padding: 43.37555cqw 0 5cqw;
+  padding-top: clamp(5cqw, calc((100svh - var(--safe-t) - var(--safe-b)) / 2 - 45.97cqw), 62.5cqw);
+}
+h1 { margin: 0 }
+img { display: block; height: auto; pointer-events: none; user-select: none }
+.logo { width: 56.76714cqw; aspect-ratio: 56.76714/29.46167; margin-inline: auto }
+.btns {
+  margin: 5.98634cqw auto 0;
+  width: 86.80408cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4049cqw;
+}
+.btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: max(12.33202cqw, 46px);
+  cursor: pointer;
+  border-radius: 2.8133cqw;
+  background-color: var(--papel);
+  color: var(--bordo);
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .18s ease, transform .18s ease;
+}
+.icon {
+  position: absolute;
+  width: var(--icon);
+  top: 50%;
+  left: 8.998cqw;
+  transform: translate(-50%, -50%);
+}
+.label { width: var(--name); max-width: 59cqw }
+#whatsapp { --icon: max(5.697cqw, 21px); --name: max(31.743cqw, 122px) }
+#catalogo { --icon: max(4.392cqw, 16px); --name: max(41.692cqw, 160px) }
+#instagram { --icon: max(5.085cqw, 19px); --name: max(33.100cqw, 127px) }
+#localizacao { --icon: max(6.02cqw, 23px); --name: max(40.353cqw, 155px) }
+#localizacao .icon { left: 8.788cqw; top: calc(50% - .41cqw) }
+#catalogo .label { transform: translateY(-.37cqw) }
+#instagram .label { transform: translateY(-.104cqw) }
+#localizacao .label { transform: translateY(.068cqw) }
+.region {
+  text-align: center;
+  font-size: max(.8125rem, 3cqw);
+  letter-spacing: .045em;
+  line-height: 1.5;
+  margin: 3.6cqw 0 0;
+  color: var(--creme);
+}
+@media (min-aspect-ratio: 56/100) and (min-width: 421px), (min-width: 601px) {
+  body { background-image: radial-gradient(ellipse 62% 85% at 50% 0%, #9a4542, transparent 88%) }
+  .wm {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  }
+}
+@media (hover: hover) {
+  .btn:hover { background: var(--creme); transform: translateY(-.36cqw) }
+}
+.btn:focus-visible { outline: max(.55cqw, 2px) solid var(--creme); outline-offset: .68cqw }
+.btn:active { transform: scale(.986); background: #ecd3ce }
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none }
+  .btn:active, .btn:hover { transform: none }
+}
+@media (forced-colors: active) {
+  .btn { forced-color-adjust: none; outline: 1px solid currentColor }
+  .btn:focus-visible { outline: 3px solid Highlight }
+}
